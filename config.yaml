@@ -1,0 +1,63 @@
+# Configuration file for chromosomal translocation analysis
+
+# API endpoints
+apis:
+  gdc:
+    base_url: "https://api.gdc.cancer.gov"
+    data_endpoint: "/files"
+    cases_endpoint: "/cases"
+    annotations_endpoint: "/annotations"
+  
+  cosmic:
+    base_url: "https://cancer.sanger.ac.uk/cosmic"
+    # Note: COSMIC requires registration for API access
+  
+  mitelman:
+    # Mitelman database doesn't have a public API, but data can be downloaded
+    download_url: "https://cgap.nci.nih.gov/Chromosomes/Mitelman"
+
+# Data sources to query
+data_sources:
+  - name: "GDC"
+    enabled: true
+    cancer_types:
+      - "Chronic Myeloid Leukemia"  # BCR-ABL
+      - "Acute Lymphoblastic Leukemia"
+      - "Acute Myeloid Leukemia"
+    genes_of_interest:
+      - "BCR"
+      - "ABL1"
+      - "MLL"
+      - "TEL"
+      - "AML1"
+  
+  - name: "COSMIC"
+    enabled: true  # Public API available
+    genes_of_interest:
+      - "BCR"
+      - "ABL1"
+      - "MLL"
+      - "TEL"
+      - "AML1"
+
+# Analysis parameters
+analysis:
+  reference_genome: "GRCh38"  # or GRCh37
+  window_size: 1000  # Base pairs for clustering breakpoints
+  min_breakpoints: 3  # Minimum number of breakpoints to consider a hotspot
+  diversity_metric: "shannon"  # Options: shannon, simpson, entropy
+  sequence_window: 500  # Base pairs to extract around each breakpoint (250bp each side)
+  use_mock_sequences: false  # Set to false to use real Ensembl API
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/translocation_analysis.log"
+
+# Output settings
+output:
+  figures_format: "png"
+  dpi: 300
+  save_data: true
+
